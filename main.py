@@ -1,9 +1,10 @@
 from networksecurity.components.data_ingestion import DataIngestion
 from networksecurity.components.data_validation import DataValidation
+from networksecurity.components.data_transformation import DataTransformation
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 from networksecurity.entity.config_entity import DataIngestionConfig,TrainingPipelineConfig,DataValidationConfig
-from networksecurity.entity.artifact_entity import DataIngestionArtifact
+from networksecurity.entity.config_entity import DataTransformationConfig
 import sys
 if __name__=="__main__":
     try:
@@ -15,7 +16,15 @@ if __name__=="__main__":
         data_validation_config=DataValidationConfig(trainingpipelineconfig)
         data_validation=DataValidation(dataingestionartifact,data_validation_config)
         logging.info("Initiate Data validation")
-        data_validation.initiate_data_validation()
+        data_validation_artifact=data_validation.initiate_data_validation()
         logging.info("Data validation completed")
+        logging.info("Data Tranformation is initiating")
+        data_transformation_config=DataTransformationConfig(training_pipeline_config=trainingpipelineconfig)
+        data_transformation_object=DataTransformation(
+            data_validation_artifact,
+            data_transformation_config
+        )
+        data_transformation_artifact=data_transformation_object.initiate_data_transformation()
+        print(data_transformation_artifact)
     except Exception as e:
         raise NetworkSecurityException(e,sys)
