@@ -10,7 +10,7 @@ from networksecurity.entity.artifact_entity import (
     DataTransformationArtifact
 )
 from networksecurity.entity.config_entity import DataTransformationConfig
-from networksecurity.utils.main_utils.utils import save_numpy_array_data
+from networksecurity.utils.main_utils.utils import save_numpy_array_data,save_object
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 
@@ -58,7 +58,7 @@ class DataTransformation:
             # Training dataframe
             input_feature_train_df=train_df.drop(columns=[TARGET_COLUMN])
             input_feature_target_train_df=train_df[TARGET_COLUMN]
-            input_feature_target_df=input_feature_target_train_df.replace(-1,0)
+            input_feature_target_train_df=input_feature_target_train_df.replace(-1,0)
             
             # Testing dataframe
             input_feature_test_df=test_df.drop(columns=[TARGET_COLUMN])
@@ -75,7 +75,7 @@ class DataTransformation:
             
             save_numpy_array_data(self.data_transformation_config.transformed_train_file_path,array=train_arr)
             save_numpy_array_data(self.data_transformation_config.transformed_test_file_path,array=test_arr)
-            save_numpy_array_data(self.data_transformation_config.transformed_object_file_path,processor_object)
+            save_object(self.data_transformation_config.transformed_object_file_path,processor_object)
             
             data_transformation_artifact=DataTransformationArtifact(
                 transformed_object_file_path=self.data_transformation_config.transformed_object_file_path,
