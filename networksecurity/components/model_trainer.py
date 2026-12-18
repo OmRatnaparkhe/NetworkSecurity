@@ -11,8 +11,6 @@ from networksecurity.utils.ml_utils.metric.classification_metric import calculat
 from networksecurity.utils.ml_utils.model.estimator import NetworkModel
 from networksecurity.utils.main_utils.utils import load_numpy_array_data,evaluate_models
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import f1_score
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import (
     AdaBoostClassifier,
@@ -98,7 +96,8 @@ class ModelTrainer:
         
         Network_model=NetworkModel(preprocessor=preprocessor,model=best_model)
         save_object(self.model_trainer_config.trained_model_file_path,obj=Network_model)
-        
+        # model pusher
+        save_object("final_models/model.pkl",best_model)
         model_trainer_artifact=ModelTrainerArtifact(
             trained_model_file_path=self.model_trainer_config.trained_model_file_path,
             train_metric_artifact=classification_train_metric,
